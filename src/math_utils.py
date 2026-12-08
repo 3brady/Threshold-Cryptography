@@ -93,3 +93,15 @@ def mod_inverse(a: int, m: int) -> int:
         raise ValueError(f"{a} has no inverse mod {m}")
 
     return old_s % m
+
+def powmod(x, y, Mod):
+    res = 1
+    x = x % Mod
+    if x == 0:
+        return 0
+    while y > 0:
+        if y & 1:
+            res = (res * x) % Mod
+        y = y >> 1
+        x = (x * x) % Mod
+    return res
