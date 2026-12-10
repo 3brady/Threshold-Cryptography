@@ -1,64 +1,51 @@
-# encryption.py  (Member 3: sender side)
-# Text <-> int conversion, message size check, and ElGamal encryption.
-# needed function : text_to_int , int_to_text , check_message-> to check if message size is less than p or not , encrypt using ELGamal
-
-import secrets  # maktaba bttala3 arqam 3ashwa2eya amna lel encryption
+import secrets
 
 
-def text_to_int(text):
-    # bnhawel el nass (string) l raqam wa7ed kbeer (int) 3ashan el 7esabat
+def text_to_int(text: str) -> int:
     if text == "":
-        raise ValueError("message must not be empty")  # lw el nass fady matkamelsh w tla3 error
+        raise ValueError("message must not be empty")
 
-    text_bytes = text.encode("utf-8")  # bnhawel el 7roof (3arabi aw english) l bytes
-    number = int.from_bytes(text_bytes, "big")  # bndmeg el bytes f raqam wa7ed mn el shmal lel yemeen (x256 kol byte)
-    return number 
+    text_bytes = text.encode("utf-8")
+    number = int.from_bytes(text_bytes, "big")
+    return number
 
-def int_to_text(number):
-    # el 3aks: bnrga3 el raqam elly etfak tany l nass mafhoom
+
+def int_to_text(number: int) -> str:
     if number <= 0:
-        raise ValueError("number must be positive")  
+        raise ValueError("number must be positive")
 
-    # bn7seb kam byte me7tageenohom 3ashan nrg3 el raqam mn gher ma ytqata3
-    bits = number.bit_length()  # kam khana binary (0 w 1) me7tagha el raqam
-    length = bits // 8  # kol 1 byte = 8 bits
+    bits = number.bit_length()
+    length = bits // 8
     if bits % 8 != 0:
-        length = length + 1  # lw fe baqy qesma bnzwed byte kaman 3ashan mayde3sh
+        length = length + 1
 
-    text_bytes = number.to_bytes(length, "big")  # bnfakek el raqam l bytes b nafs tarteb "big"
-    text = text_bytes.decode("utf-8")  # bnrga3 el bytes l nass (str)
+    text_bytes = number.to_bytes(length, "big")
+    text = text_bytes.decode("utf-8")
     return text
 
 
-def check_message(m, p):
-    # el qa3da: raqam el risala (m) lazem ykoon akbar mn 0 w asghar mn el prime (p)
+def check_message(m: int, p: int) -> bool:
     if m <= 0 or m >= p:
-        raise ValueError("message is too long, it must be smaller than p")  
+        raise ValueError("message is too long, it must be smaller than p")
 
 
-def encrypt(m, public_map):
-    # bns7ab el arqam elly gayalana mn el team (key_gen)
+def encrypt(m: int, public_map: map) -> tuple[int, int]:
     p = public_map["p"]
     q = public_map["q"]
     g = public_map["g"]
     e = public_map["e"]
 
-    # bnetaked en 7agm el risala (m) monaseb l (p)
     check_message(m, p)
 
-    # b nakhtar raqam 3ashwa2y gded (b) mn 1 l (q - 1) ma3 kol risala
     b = 1 + secrets.randbelow(q - 1)
 
-    # c1 = (g^b) mod p -> el goz2 el awel mn el ciphertext
-    c1 = pow(g, b, p)
+    c1 = pow(g, b, p)  # c1 = g ^ b mod p
 
-    # c2 = (m * (e^b)) mod p -> el goz2 el tany mn el ciphertext
-    c2 = (m * pow(e, b, p)) % p
+    c2 = (m * pow(e, b, p)) % p  # c2 = m * e^b mod p
 
-    return c1, c2  
+    return c1, c2
 
 
-def encrypt_text(text, public_map):
-    # function sahla btkhtsar el kalam: btakhod nass w trga3 (c1, c2) 3alatool
-    m = text_to_int(text)  # awel 7aga n7awel el nass l raqam m
-    return encrypt(m, public_map)  # w ba3den nshafaro w nrga3 (c1, c2)
+def encrypt_text(text: str, public_map: map) -> tuple[int, int]:
+    m = text_to_int(text)
+    return encrypt(m, public_map)
