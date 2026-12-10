@@ -3,6 +3,9 @@ import secrets
 
 def is_prime(n: int, rounds: int = 40) -> bool:
 
+    # p can reach to 2^256 - 1 ~= 10^77 -> sieve is O(n log log n) ~= O( 7 * 10^77 )
+    # miller rabin O(rounds * log(n)^3 ) ~= O( 6 * 10^8 )
+
     if n < 4:
         return n in (2, 3)
     if n % 2 == 0:
@@ -93,6 +96,7 @@ def mod_inverse(a: int, m: int) -> int:
         raise ValueError(f"{a} has no inverse mod {m}")
 
     return old_s % m
+
 
 def powmod(x, y, Mod):
     res = 1
