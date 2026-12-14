@@ -105,7 +105,14 @@ With fewer than $t$ shares, the polynomial $f(x)$, and therefore $a$ and $m$, re
 │   ├── encryption.py    # UTF-8 <-> int encoding and ElGamal encryption
 │   └── combiner.py      # Subgroup validation, Lagrange coefficients, and threshold decryption
 └── test/
-    └── test.py          # Test file placeholder
+    ├── test_fewer_than_t.py
+    ├── test_t_equals_one.py
+    ├── test_t_equals_n.py
+    ├── test_different_subset.py
+    ├── test_message_too_long.py
+    ├── test_bad_message.py
+    ├── test_bad_holder_id.py
+    └── test_partials_from_other_ciphertext.py
 ```
 
 ---
